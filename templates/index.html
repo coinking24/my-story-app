@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>익명 사연함</title>
+
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+        .logo {
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 32px;
+        }
+        .description {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            margin-bottom: 15px;
+            box-sizing: border-box; /* 패딩이 너비를 초과하지 않도록 설정 */
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        
+        <img src="{{ url_for('static', filename='neul.png') }}" alt="내 사연함 로고" class="logo">
+        
+        <h1>당신의 이야기를 들려주세요 💌</h1>
+        
+        <p class="description">
+            당신의 이야기는 이메일로만 전달되며, 서버에 저장되지 않습니다.<br>
+            또한, 포스터나 인스타그램 업로드에 사용될 수 있습니다.
+        </p>
+
+        <form action="/submit" method="post">
+            <input type="text" name="title" placeholder="제목 / 주제를 입력하세요..." required>
+            <textarea name="story" rows="12" placeholder="이곳에 익명으로 사연을 남겨주세요..." required></textarea>
+            <button type="submit">사연 보내기</button>
+        </form>
+
+    </div>
+</body>
+</html>
